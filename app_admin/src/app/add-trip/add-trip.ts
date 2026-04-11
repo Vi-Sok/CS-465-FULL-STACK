@@ -36,21 +36,27 @@ export class AddTripComponent implements OnInit {
     });
   }
 
-  public onSubmit(): void {
-    this.submitted = true;
+public onSubmit(): void {
+  this.submitted = true;
 
-    if (this.addForm.valid) {
-      this.tripService.addTrip(this.addForm.value).subscribe({
-        next: (data: any) => {
-          console.log(data);
-          this.router.navigate(['']);
-        },
-        error: (error: any) => {
-          console.log('Error:', error);
-        }
-      });
-    }
+  console.log('Submit clicked');
+  console.log('Form valid:', this.addForm.valid);
+  console.log('Form value:', this.addForm.value);
+
+  if (this.addForm.valid) {
+    this.tripService.addTrip(this.addForm.value).subscribe({
+      next: (data: any) => {
+        console.log('Saved successfully:', data);
+        this.router.navigate(['']);
+      },
+      error: (error: any) => {
+        console.log('Error:', error);
+      }
+    });
+  } else {
+    console.log('Form is invalid');
   }
+}
 
   get f() { return this.addForm.controls; }
 }

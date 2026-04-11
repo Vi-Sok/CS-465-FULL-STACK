@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
+const cors = require('cors');
 
 require('./app_api/models/db');
 
@@ -15,6 +16,11 @@ app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
 
 hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
+
+app.use(cors({
+  origin: 'http://localhost:4200',
+  methods: ['GET', 'POST', 'PUT', 'DELETE']
+}));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));

@@ -1,9 +1,13 @@
+require('dotenv').config();
+
 const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
 const cors = require('cors');
+const passport = require('passport');
 
 require('./app_api/models/db');
+require('./app_api/config/passport');
 
 const indexRouter = require('./app_server/routes/index');
 const travelRouter = require('./app_server/routes/travel');
@@ -26,6 +30,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(passport.initialize());
 
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
@@ -36,3 +41,4 @@ app.listen(PORT, () => {
 });
 
 module.exports = app;
+

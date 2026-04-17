@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { TripDataService } from './trip-data';
 
+
 describe('TripData', () => {
   let service: TripDataService;
 

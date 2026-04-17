@@ -51,14 +51,14 @@ const tripsUpdateTrip = async (req, res) => {
       return res.status(404).json({ message: 'Trip not found' });
     }
 
-    trip.code = req.body.code;
-    trip.name = req.body.name;
-    trip.length = req.body.length;
-    trip.start = req.body.start;
-    trip.resort = req.body.resort;
-    trip.perPerson = req.body.perPerson;
-    trip.image = req.body.image;
-    trip.description = req.body.description;
+    if (req.body.code !== undefined) trip.code = req.body.code;
+    if (req.body.name !== undefined) trip.name = req.body.name;
+    if (req.body.length !== undefined) trip.length = req.body.length;
+    if (req.body.start !== undefined) trip.start = req.body.start;
+    if (req.body.resort !== undefined) trip.resort = req.body.resort;
+    if (req.body.perPerson !== undefined) trip.perPerson = req.body.perPerson;
+    if (req.body.image !== undefined) trip.image = req.body.image;
+    if (req.body.description !== undefined) trip.description = req.body.description;
 
     const updatedTrip = await trip.save();
     return res.status(200).json(updatedTrip);

@@ -4,6 +4,7 @@ import { Router, RouterModule } from '@angular/router';
 
 import { TripCard } from '../trip-card/trip-card';
 import { TripDataService } from '../service/trip-data';
+import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
   selector: 'app-trips-listing',
@@ -18,13 +19,13 @@ export class TripsListing implements OnInit {
 
   constructor(
     private tripService: TripDataService,
-    private router: Router
+    private router: Router,
+    private authenticationService: AuthenticationService
   ) {}
 
   ngOnInit(): void {
     this.tripService.getTrips().subscribe({
       next: (value: any[]) => {
-        console.log('Trips loaded:', value);
         this.trips.set(value);
       },
       error: (err: any) => {
@@ -37,5 +38,9 @@ export class TripsListing implements OnInit {
 
   addTrip(): void {
     this.router.navigate(['add-trip']);
+  }
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 }
